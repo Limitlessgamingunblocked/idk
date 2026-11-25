@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noyack models</title>
+<style>
+  body { margin: 0; background: #efe9e1; font: 13px system-ui, sans-serif; color: #223; }
+  #grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 8px; }
+  figure { margin: 0; background: #fff; border-radius: 8px; overflow: hidden; }
+  canvas { display: block; width: 100%; aspect-ratio: 1; }
+  figcaption { padding: 6px 8px; }
+</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<!-- Turntable check of every generated model: open /noyack/tools/models.html on a local server. -->
+<div id="grid"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from '../vendor/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '../vendor/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from '../vendor/addons/environments/RoomEnvironment.js';
+
+const names = ['orb-vase', 'mustard-vessels', 'pebble', 'bloom-vases', 'scallop-bowl',
+  'boucle-chair', 'chain-chandelier', 'verde-vanity', 'ball-pillow', 'keyring'];
+const angle = Number(new URLSearchParams(location.search).get('angle') || 0.6);
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const done = [];
+for (const name of names) {
+  const fig = document.createElement('figure');
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 360;
+  const cap = document.createElement('figcaption');
+  fig.append(canvas, cap);
+  document.getElementById('grid').append(fig);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#f4efe8');
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  done.push(new Promise(resolve => loader.load(`../models/${name}.glb`, gltf => {
+    const root = gltf.scene;
+    const box = new THREE.Box3().setFromObject(root);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    let tris = 0;
+    root.traverse(o => { if (o.isMesh) tris += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3; });
+    scene.add(root);
+    const r = size.length() * 0.5;
+    cam.position.set(center.x + Math.sin(angle) * r * 2.6, center.y + r * 0.6, center.z + Math.cos(angle) * r * 2.6);
+    cam.lookAt(center);
+    renderer.render(scene, cam);
+    cap.textContent = `${name}: ${size.x.toFixed(2)} × ${size.y.toFixed(2)} × ${size.z.toFixed(2)}, ${Math.round(tris)} tris`;
+    resolve();
+  }, undefined, err => { cap.textContent = `${name}: FAILED ${err.message}`; resolve(); })));
+}
+Promise.all(done).then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Agent",
+      "Skill",
+      "WebSearch",
+      "WebFetch",
+      "mcp__Higgsfield__sandbox_exec",
+      "mcp__Higgsfield__website_repo_access",
+      "mcp__Higgsfield__website_status",
+      "mcp__Higgsfield__deploy_website",
+      "mcp__Higgsfield__list_websites",
+      "mcp__Higgsfield__media_upload",
+      "mcp__Higgsfield__media_confirm",
+      "mcp__Higgsfield__media_import_url",
+      "mcp__Higgsfield__get_preset_instructions",
+      "mcp__Higgsfield__balance"
+    ]
+  }
+}

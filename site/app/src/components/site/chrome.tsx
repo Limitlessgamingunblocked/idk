@@ -184,33 +184,6 @@ export function Header() {
   );
 }
 
-// Runs inline, before the first paint: measures the header mark and tells the
-// stylesheet where the screen-sized mark has to land. No hydration needed.
-const INTRO_SCRIPT = `(function(){try{var d=document.documentElement,m=document.querySelector(".seg__cell--mark svg");if(!m||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=m.getBoundingClientRect(),w=d.clientWidth,h=d.clientHeight,D=Math.ceil(Math.hypot(w,Math.max(h,window.innerHeight))*1.08),s=d.style;s.setProperty("--intro-d",D+"px");s.setProperty("--intro-l",(w-D)/2+"px");s.setProperty("--intro-t",(h-D)/2+"px");s.setProperty("--intro-x",r.left+r.width/2-w/2+"px");s.setProperty("--intro-y",r.top+r.height/2-h/2+"px");s.setProperty("--intro-s",String(r.width/D));d.dataset.intro="play"}catch(e){}})()`;
-
-let introDone = false;
-
-/**
- * Opening beat: the mark fills the screen, then settles into the header.
- * It plays once per page load, on the home page only, in plain CSS on top of
- * the already-rendered page, so nothing waits on it.
- */
-export function Intro() {
-  const [show] = useState(() => !introDone);
-  useEffect(() => {
-    introDone = true;
-  }, []);
-  if (!show) return null;
-  return (
-    <>
-      <div aria-hidden="true" className="intro">
-        <Mark size={16} />
-      </div>
-      <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
-    </>
-  );
-}
-
 /** Giant wordmark, then the practical bits in ruled columns. */
 export function Footer() {
   return (

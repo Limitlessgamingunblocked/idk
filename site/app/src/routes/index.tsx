@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { Footer, Header } from "@/components/site/chrome";
+import { Footer, Header, Intro } from "@/components/site/chrome";
 import { Clients, Feature, Hero, Work } from "@/components/site/home";
 import type { Kind } from "@/lib/projects";
 
@@ -18,6 +18,7 @@ function Index() {
   return (
     <>
       <Header />
+      <Intro />
       <main id="main">
         <Hero onPick={pick} />
         <Work filter={filter} setFilter={setFilter} />

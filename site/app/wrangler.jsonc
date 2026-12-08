@@ -42,7 +42,7 @@
 
   // Public addresses on Cloudflare. Both names serve this site.
   "workers_dev": true,
-  "preview_urls": true,
+  "preview_urls": false,
   "routes": [
     { "pattern": "hugoanddean.com", "custom_domain": true },
     { "pattern": "www.hugoanddean.com", "custom_domain": true }

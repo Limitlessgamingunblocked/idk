@@ -1257,10 +1257,10 @@ html[data-intro="play"] .intro {
 @keyframes intro-settle {
   0%,
   20% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, 0) scale(1) rotate(-90deg);
   }
   100% {
-    transform: translate(var(--intro-x), var(--intro-y)) scale(var(--intro-s));
+    transform: translate(var(--intro-x), var(--intro-y)) scale(var(--intro-s)) rotate(0deg);
   }
 }
 @keyframes intro-gone {

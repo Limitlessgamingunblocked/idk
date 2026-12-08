@@ -38,7 +38,15 @@
   // Non-secret identity for local dev/build; the deploy sets the real values.
   // SECRETS (e.g. the fnf token) are NEVER here and NEVER in the Worker — the
   // platform Outbound Worker injects them on server-side egress.
-  "vars": { "HF_ENV": "prod", "APP_SLUG": "hugo-and-dean" }
+  "vars": { "HF_ENV": "prod", "APP_SLUG": "hugo-and-dean" },
+
+  // Public addresses on Cloudflare. Both names serve this site.
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "hugoanddean.com", "custom_domain": true },
+    { "pattern": "www.hugoanddean.com", "custom_domain": true }
+  ]
 
   // ── OPT-IN INFRA (off by default) ────────────────────────────────
   // Declare the service in app.manifest.json; the deploy injects the real
